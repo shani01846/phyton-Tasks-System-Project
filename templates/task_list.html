@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>רשימת משימות</title>
+</head>
+<body>
+     <h1>רשימת משימות</h1>
+
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">סנן</button>
+    </form>
+
+
+    <table border="1">
+         <thead>
+         //['title', 'description','deadline','status','managerId','userId','teamId']
+                <tr>
+                    <th>שם המשימה</th>
+                    <th>תאור </th>
+                    <th>תאריך סופי </th>
+                    <th>סטטוס</th>
+                 <th>מנהל משימה</th>
+                    <th>עובד משויך</th>
+                    <th>צוות</th>
+                    <th>פעולות</th>
+                </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+                 <tr>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.description}}</td>
+                   <td>{{ task.deadLine}}</td>
+                     <td>{{ task.get_status_display }}</td>
+                   <td>{{ task.managerId}}</td>
+                    <td>   {% if task.userId %}{{ task.userId.username }}{% else %}לא משויך{% endif %}</td>
+                                    <td>{{ task.teamId}}</td>
+
+                    <td>
+                        <a href="{% url 'edit_task' task.id %}">ערוך</a>
+                        <a href="{% url 'delete_task' task.id %}">מחק</a>
+                        <a href="{% url 'assign_task' task.id %}">הקצה לעובד</a>
+                    </td>
+                </tr>
+            {% empty %}
+                 <tr>
+                    <td colspan="4">אין משימות להציג</td>
+                </tr>
+            {% endfor %}
+
+        </tbody>
+
+
+
+
+</table>
+</body>
+</html>

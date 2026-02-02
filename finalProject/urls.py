@@ -16,7 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-
+from TasksSystem import views
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path('', views.register, name="profile"),
+    path('register/', views.register, name="register"),
+    path('profile/', views.user_profile, name='profile'),  # דף פרופיל
+    path('createTeam/', views.create_team, name='create_team'),
+    path('tasks/', views.task_list, name='task_list'),  # רשימת משימות
+    path('tasks/create/', views.create_task, name='create_task'),  # יצירת משימה
+    path('tasks/edit/<int:task_id>/', views.edit_task, name='edit_task'),  # עריכת משימה
+    path('tasks/delete/<int:task_id>/', views.delete_task, name='delete_task'),  # מחיקת משימה
+    path('tasks/assign/<int:task_id>/', views.assign_task, name='assign_task'),  # הקצאת משימה
+
 ]

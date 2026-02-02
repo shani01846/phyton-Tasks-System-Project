@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <title>אישור מחיקה</title>
+</head>
+<body>
+   <h1>האם אתה בטוח שברצונך למחוק את המשימה?</h1>
+    <p>שם המשימה: {{ task.title }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">מחק משימה</button>
+    </form>
+    <a href="{% url 'task_list' %}">חזור לרשימת משימות</a>
+</body>
+</html>
