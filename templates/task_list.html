@@ -13,48 +13,54 @@
     </form>
 
 
-    <table border="1">
-         <thead>
-         //['title', 'description','deadline','status','managerId','userId','teamId']
-                <tr>
-                    <th>שם המשימה</th>
-                    <th>תאור </th>
-                    <th>תאריך סופי </th>
-                    <th>סטטוס</th>
-                 <th>מנהל משימה</th>
-                    <th>עובד משויך</th>
-                    <th>צוות</th>
-                    <th>פעולות</th>
-                </tr>
-        </thead>
-        <tbody>
-            {% for task in tasks %}
-                 <tr>
-                    <td>{{ task.title }}</td>
-                    <td>{{ task.description}}</td>
-                   <td>{{ task.deadLine}}</td>
-                     <td>{{ task.get_status_display }}</td>
-                   <td>{{ task.managerId}}</td>
-                    <td>   {% if task.userId %}{{ task.userId.username }}{% else %}לא משויך{% endif %}</td>
-                                    <td>{{ task.teamId}}</td>
+<table border="1">
+    <thead>
+        <tr>
+            <th>שם המשימה</th>
+            <th>תאור</th>
+            <th>תאריך סופי</th>
+            <th>סטטוס</th>
+            <th>מנהל משימה</th>
+            <th>עובד משויך</th> <th>צוות</th>
+            <th>פעולות</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+            <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.description }}</td>
+                <td>{{ task.deadLine }}</td>
 
-                    <td>
-                        <a href="{% url 'edit_task' task.id %}">ערוך</a>
-                        <a href="{% url 'delete_task' task.id %}">מחק</a>
-                        <a href="{% url 'assign_task' task.id %}">הקצה לעובד</a>
-                    </td>
-                </tr>
-            {% empty %}
-                 <tr>
-                    <td colspan="4">אין משימות להציג</td>
-                </tr>
-            {% endfor %}
+                <td>
+                    {{ task.get_status_display }}
+                    {% if task.status == 'new' %}
+                        <br><a href="{% url 'quick_update_status' task.id 'in_progress' %}" style="color: blue; font-size: 0.8em;">[התחל עבודה]</a>
+                    {% elif task.status == 'in_progress' %}
+                        <br><a href="{% url 'quick_update_status' task.id 'completed' %}" style="color: green; font-size: 0.8em;">[סמן כבוצע]</a>
+                    {% endif %}
+                </td>
 
-        </tbody>
+                <td>{{ task.managerId }}</td>
+                <td>{% if task.userId %}{{ task.userId.username }}{% else %}לא משויך{% endif %}</td>
+                <td>{{ task.teamId }}</td>
 
+                <td>
+                    <a href="{% url 'edit_task' task.id %}">ערוך</a> |
+                    <a href="{% url 'delete_task' task.id %}" onclick="return confirm('בטוח?')">מחק</a> |
 
-
-
+                    {% if not task.userId %}
+                        <a href="{% url 'assign_to_me' task.id %}" style="font-weight: bold; color: purple;">שייך אלי</a>
+                    {% else %}
+                        <a href="{% url 'assign_task' task.id %}">החלף עובד</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="8">אין משימות להציג</td> </tr>
+        {% endfor %}
+    </tbody>
 </table>
 </body>
 </html>

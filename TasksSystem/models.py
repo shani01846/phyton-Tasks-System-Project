@@ -10,7 +10,7 @@ class UserProfile(models.Model):
         ('worker', 'Worker')
     ]
     role = models.CharField(choices=role_choices,null=True,blank=True)
-    teamId = models.ForeignKey(Team, on_delete=models.CASCADE)
+    teamId = models.ForeignKey(Team,null=True,blank=True, on_delete=models.CASCADE)
     def __str__(self):
         return self.user.username
 

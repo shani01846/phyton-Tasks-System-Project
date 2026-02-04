@@ -17,15 +17,20 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from TasksSystem import views
-urlpatterns = [
-    path('', views.register, name="profile"),
-    path('register/', views.register, name="register"),
-    path('profile/', views.user_profile, name='profile'),  # דף פרופיל
-    path('createTeam/', views.create_team, name='create_team'),
-    path('tasks/', views.task_list, name='task_list'),  # רשימת משימות
-    path('tasks/create/', views.create_task, name='create_task'),  # יצירת משימה
-    path('tasks/edit/<int:task_id>/', views.edit_task, name='edit_task'),  # עריכת משימה
-    path('tasks/delete/<int:task_id>/', views.delete_task, name='delete_task'),  # מחיקת משימה
-    path('tasks/assign/<int:task_id>/', views.assign_task, name='assign_task'),  # הקצאת משימה
 
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.register, name="home"),
+    path('login/', views.user_login, name="login"),
+    path('register/', views.register, name="register"),
+    path('profile/', views.user_profile, name='profile'),
+    path('createTeam/', views.create_team, name='create_team'),
+    path('tasks/', views.task_list, name='task_list'),
+    path('tasks/create/', views.create_task, name='create_task'),
+    path('tasks/edit/<int:task_id>/', views.edit_task, name='edit_task'),
+    path('tasks/delete/<int:pk>/', views.delete_task, name='delete_task'),
+    path('tasks/assign/<int:pk>/', views.assign_to_me, name='assign_task'),
+
+    path('tasks/quick-status/<int:task_id>/<str:new_status>/', views.update_status, name='quick_update_status'),
+    path('tasks/assign-me/<int:pk>/', views.assign_to_me, name='assign_to_me'),
 ]

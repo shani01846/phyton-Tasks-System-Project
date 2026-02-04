@@ -3,10 +3,26 @@ from TasksSystem.models import Team, Task, UserProfile
 from django.contrib.auth.models import User
 
 
+
 class TaskForm(forms.ModelForm):
     class Meta:
         model = Task
-        fields = ['title', 'description','deadLine','status','managerId','userId','teamId']
+        fields = ['title', 'description','deadLine','status','userId']
+        widgets = {
+            'deadLine': forms.DateInput(attrs={'type': 'date'}),
+        }
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user', None)
+        print(f"DEBUG: User in form is: {user}")  # תבדקי מה מודפס בטרמינל
+        super().__init__(*args, **kwargs)
+        self.fields['userId'].required = False
+        self.fields['userId'].empty_label = "לא משויך לעובד"
+        if user and hasattr(user, 'userProfile'):
+            user_team = user.userProfile.teamId
+            self.fields['userId'].queryset = User.objects.filter(
+                userProfile__role='worker',
+                userProfile__teamId=user_team
+            )
 
 class UserProfileForm(forms.ModelForm):
     class Meta:
@@ -39,9 +55,9 @@ class UserForm(forms.ModelForm):
             user.save()
         return user
 
-class TaskFilterForm(forms.ModelForm):
+class TaskFilterForm(forms.Form):
     status = forms.ChoiceField(choices=Task.STATUS_CHOICES,required=False)
-    userId = forms.ModelChoiceField(queryset=User.objects.filter(userProfile__role='worker'))
+    userId = forms.ModelChoiceField(queryset=User.objects.filter(userProfile__role='worker'),required=False)
 
 class LoginForm(forms.Form):
     username = forms.CharField(max_length=150)
